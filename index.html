@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Угадай слово</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #121213;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game {
+            background: #1e1e1e;
+            padding: 25px;
+            border-radius: 15px;
+            width: 320px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-size: 16px;
+            min-height: 24px;
+        }
+
+        .history {
+            margin-top: 15px;
+            text-align: left;
+            font-size: 14px;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        .history div {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="game">
+    <h2>🎯 Угадай слово</h2>
+    <p>Я загадал слово из 5 букв</p>
+
+    <input id="guess" placeholder="Введи слово">
+    <button onclick="checkWord()">Проверить</button>
+
+    <div class="result" id="result"></div>
+
+    <div class="history" id="history"></div>
+</div>
+
+<script>
+    const words = ["школа", "котик", "мамаа", "зимаа", "домик"];
+    const secretWord = words[Math.floor(Math.random() * words.length)];
+
+    function getMatches(word) {
+        let matches = 0;
+        for (let i = 0; i < word.length; i++) {
+            if (secretWord.includes(word[i])) {
+                matches++;
+            }
+        }
+        return matches;
+    }
+
+    function checkWord() {
+        const input = document.getElementById("guess");
+        const userWord = input.value.toLowerCase();
+        const result = document.getElementById("result");
+        const history = document.getElementById("history");
+
+        if (userWord.length !== 5) {
+            result.textContent = "❌ Нужно слово из 5 букв";
+            return;
+        }
+
+        let hint = "";
+        const matches = getMatches(userWord);
+
+        if (userWord === secretWord) {
+            hint = "🎉 Ты угадал слово!";
+        } else if (matches >= 4) {
+            hint = "🔥 Очень тепло";
+        } else if (matches >= 2) {
+            hint = "🌡 Тепло";
+        } else {
+            hint = "❄️ Холодно";
+        }
+
+        result.textContent = hint;
+
+        const line = document.createElement("div");
+        line.textContent = userWord + " — " + hint;
+        history.prepend(line);
+
+        input.value = "";
+    }
+</script>
+
+</body>
+</html>
